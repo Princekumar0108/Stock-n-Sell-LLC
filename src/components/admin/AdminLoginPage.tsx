@@ -38,8 +38,13 @@ export const AdminLoginPage: React.FC = () => {
         if (!active) return;
         setNeedsPinSetup(Boolean(res.needsPinSetup));
       })
-      .catch(() => {
-        // default to PIN unlock view if status request fails
+      .catch((err) => {
+        if (!active) return;
+        setErrorMsg(
+          err instanceof Error
+            ? err.message
+            : 'Unable to connect to the admin backend.',
+        );
       })
       .finally(() => {
         if (active) setStatusChecked(true);
